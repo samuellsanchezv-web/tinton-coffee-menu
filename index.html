@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tinton Coffee ☕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top, #3a2618, #1a120d),
+        url('https://i.imgur.com/6YV1M9Y.png');
+    background-size: cover;
+    color: #fff;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #f5d7b2;
+    margin: 0;
+}
+
+header p {
+    color: #e0c3a1;
+    letter-spacing: 1px;
+}
+
+/* LAYOUT */
+.container {
+    display: grid;
+    grid-template-columns: 3fr 1.5fr;
+    gap: 25px;
+    padding: 30px;
+}
+
+@media(max-width: 900px){
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SECTIONS */
+.section {
+    background: rgba(58,38,24,0.95);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* TITLES */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #f5d7b2;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #c9a37a;
+    padding-bottom: 5px;
+}
+
+/* CATEGORY */
+.category {
+    margin-bottom: 30px;
+}
+
+.category h3 {
+    margin-bottom: 15px;
+    color: #e6c7a3;
+    letter-spacing: 1px;
+}
+
+/* ITEM CARD */
+.item {
+    background: linear-gradient(135deg, #4b2f1f, #3a2618);
+    border-radius: 18px;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.item span {
+    font-size: 15px;
+}
+
+.price {
+    color: #ffd9a0;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.item button {
+    background: linear-gradient(135deg, #d4a373, #b07d4f);
+    border: none;
+    color: #2b1d14;
+    padding: 8px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.item button:hover {
+    transform: scale(1.05);
+}
+
+/* CART */
+.cart {
+    position: sticky;
+    top: 20px;
+}
+
+.cart-item {
+    background: #4b2f1f;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.cart-item button {
+    background: #8b0000;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 26px;
+    color: #7CFF9B;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #d6b892;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Tinton Coffee</h1>
+    <p>Café artesanal · Calidez · Tradición</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+<div class="section-title">📋 Menú</div>
+
+<div class="category">
+<h3>🔥 Bebidas Calientes</h3>
+<div id="hot"></div>
+</div>
+
+<div class="category">
+<h3>❄ Bebidas Frías</h3>
+<div id="cold"></div>
+</div>
+
+<div class="category">
+<h3>🍰 Snacks</h3>
+<div id="snacks"></div>
+</div>
+
+</div>
+
+<div class="section cart">
+<div class="section-title">🛒 Tu Pedido</div>
+<div id="cart"></div>
+<div class="total" id="total">$0</div>
+</div>
+
+</div>
+
+<footer>
+Gracias por vivir la experiencia Tinton Coffee 🤎
+</footer>
+
+<script>
+const hot = [
+["Americano",2000],["Expresso",2000],["Café cortado",2000],
+["Capuchino",3000],["Latte",3000],["Mocachino",3800],
+["Capuchino Amaretto",3800],["Capuchino Macadamia",3800],
+["Capuchino Caramelo",3500],["Chocolate",3000]
+];
+
+const cold = [
+["Ice coffee",4000],["Ice latte",4600],["Frappe",9000],
+["Granizado Oreo",9000],["Granizado Bayleis",12000]
+];
+
+const snacks = [
+["Brownie",3500],["Brownie y café",5000],
+["Torta",3500],["Alfajores",3000]
+];
+
+let cart=[];
+const cartDiv=document.getElementById("cart");
+const totalDiv=document.getElementById("total");
+
+function render(list,id){
+    const div=document.getElementById(id);
+    list.forEach((p,i)=>{
+        const d=document.createElement("div");
+        d.className="item";
+        d.innerHTML=`
+        <span>${p[0]} <span class="price">$${p[1]}</span></span>
+        <button onclick="add('${id}',${i})">Agregar</button>`;
+        div.appendChild(d);
+    });
+}
+
+function add(type,i){
+    const map={hot,cold,snacks};
+    cart.push(map[type][i]);
+    update();
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    update();
+}
+
+function update(){
+    cartDiv.innerHTML="";
+    let total=0;
+    cart.forEach((c,i)=>{
+        total+=c[1];
+        cartDiv.innerHTML+=`
+        <div class="cart-item">
+        <span>${c[0]} $${c[1]}</span>
+        <button onclick="removeItem(${i})">×</button>
+        </div>`;
+    });
+    totalDiv.textContent="$"+total;
+}
+
+render(hot,"hot");
+render(cold,"cold");
+render(snacks,"snacks");
+</script>
+
+</body>
+</html>
